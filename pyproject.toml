@@ -27,6 +27,7 @@ black = "26.5.1"
 pytest = "9.1.1"
 pytest-cov = "7.1.0"
 coverage = "7.16.1"
+pysigma-pipeline-sysmon = "3.0.0"
 
 
 [tool.pdm]

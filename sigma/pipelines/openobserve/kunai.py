@@ -14,6 +14,7 @@ from sigma.processing.transformations import (
     DropDetectionItemTransformation,
     FieldMappingTransformation,
     DetectionItemFailureTransformation,
+    AddFieldTransformation,
     # MapStringTransformation,
 )
 from sigma.processing.conditions import (
@@ -22,10 +23,25 @@ from sigma.processing.conditions import (
     MatchStringCondition,
 )
 from sigma.processing.pipeline import ProcessingItem, ProcessingPipeline
-from sigma.processing.finalization import ConcatenateQueriesFinalizer
 
-cond_field_parentbasefilename = IncludeFieldCondition(fields=["ParentBaseFileName"])
-cond_field_contextbasefilename = IncludeFieldCondition(fields=["ContextBaseFileName"])
+# Kunai fields returned by default for process creation events
+kunai_process_creation_fields = [
+    "data_command_line",
+    "data_exe_path",
+    "info_event_name",
+    "info_parent_task_name",
+    "info_task_name",
+    "info_task_uid",
+]
+
+
+# Conditions can only be attached to a single pipeline item, so create a new instance each time.
+def cond_field_parentbasefilename():
+    return IncludeFieldCondition(fields=["ParentBaseFileName"])
+
+
+def cond_field_contextbasefilename():
+    return IncludeFieldCondition(fields=["ContextBaseFileName"])
 
 
 def generate_unsupported_process_field_processing_item(field):
@@ -100,7 +116,7 @@ def common_processing_items():
                 "Kunai provides parent image tree in data_ancestors field."
             ),
             field_name_conditions=[
-                cond_field_parentbasefilename,
+                cond_field_parentbasefilename(),
             ],
             detection_item_conditions=[
                 MatchStringCondition(
@@ -117,7 +133,7 @@ def common_processing_items():
                 replacement="\\1",
             ),
             field_name_conditions=[
-                cond_field_parentbasefilename,
+                cond_field_parentbasefilename(),
             ],
         ),
         # https://why.kunai.rocks/docs/events/file_create
@@ -231,6 +247,15 @@ def kunai_pipeline() -> ProcessingPipeline:
                 rule_condition_linking=any,
             ),
         ]
-        + common_processing_items(),
-        finalizers=[ConcatenateQueriesFinalizer()],
+        + common_processing_items()
+        + [
+            # Output fields (added after field mapping, names are already kunai ones)
+            ProcessingItem(
+                identifier="kunai_process_creation_output_fields",
+                transformation=AddFieldTransformation(kunai_process_creation_fields),
+                rule_conditions=[
+                    logsource_linux_process_creation(),
+                ],
+            ),
+        ],
     )

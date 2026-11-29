@@ -1,15 +1,16 @@
 """OpenObserve backend for pySigma Tests"""
 
-# pylint: disable=line-too-long,fixme,invalid-name,missing-function-docstring,redefined-outer-name
+# pylint: disable=line-too-long,fixme,invalid-name,missing-function-docstring,redefined-outer-name,R0801
 import json
 import pytest
 from sigma.collection import SigmaCollection
 from sigma.backends.openobserve import openobserveBackend
+from sigma.pipelines.openobserve.kunai import kunai_pipeline
 
 
 @pytest.fixture
 def openobserve_backend():
-    return openobserveBackend()
+    return openobserveBackend(processing_pipeline=kunai_pipeline())
 
 
 def test_openobserve_sigma_rule_lnx_doas_execution1(
