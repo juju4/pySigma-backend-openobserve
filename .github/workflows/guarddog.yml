@@ -41,6 +41,8 @@ jobs:
 
       - name: Run guarddog
         run: |
+          sudo apt-get update
+          sudo apt-get install libgit2-dev
           uvx guarddog pypi verify requirements.txt --output-format sarif --exclude-rules repository_integrity_mismatch -x single_python_file > guarddog.sarif
         env:
           LD_LIBRARY_PATH: /usr/local/lib
