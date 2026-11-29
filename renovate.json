@@ -27,7 +27,9 @@
     },
     {
       "matchManagers": [
-        "python"
+        "pip",
+        "pipenv",
+        "poetry"
       ],
       "groupName": "{{manager}}"
     },
