@@ -1,6 +1,6 @@
+# pylint: disable=line-too-long,fixme,invalid-name,missing-function-docstring,redefined-outer-name,duplicate-code
 """OpenObserve backend for pySigma Tests"""
 
-# pylint: disable=line-too-long,fixme,invalid-name,missing-function-docstring,redefined-outer-name,duplicate-code
 import json
 import pytest
 from sigma.collection import SigmaCollection
