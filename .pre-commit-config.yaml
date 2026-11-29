@@ -39,6 +39,7 @@ repos:
       - id: pylint
         language: python
         additional_dependencies: ["pySigma", "pytest"]
+        args: [--disable=R0801]
   - repo: https://github.com/jackdewinter/pymarkdown
     rev: v0.9.40
     hooks:
