@@ -397,11 +397,11 @@ class openobserveBackend(TextQueryBackend):
         self, rule: SigmaRule, query: str, index: int, state: ConversionState
     ) -> Any:
 
-        # TODO : fields support will be handled with a backend option (all fields by default)
-        # fields = "*" if len(rule.fields) == 0 else f"*, {', '.join(rule.fields)}"
+        # Use rule fields (set in rule or by processing pipeline) if any, else all fields
+        fields = ",".join(rule.fields) if rule.fields else "*"
 
         # TODO : table name will be handled with a backend option
-        o2_query = f"SELECT * FROM {self.table} WHERE {query}"
+        o2_query = f"SELECT {fields} FROM {self.table} WHERE {query}"
 
         return o2_query
 
@@ -412,8 +412,7 @@ class openobserveBackend(TextQueryBackend):
         """Finalize query in o2alert format."""
 
         # {"code":400,"message":"Alert with SQL can not contain SELECT * in the SQL query"}
-        # TODO: if fields are defined, use them
-        # if not, set some default fields
+        # Use rule fields (set in rule or by processing pipeline) if any, else default fields
         alertfields_default = [
             "data_command_line",
             "data_exe_path",
@@ -422,9 +421,8 @@ class openobserveBackend(TextQueryBackend):
             "info_task_name",
             "info_task_uid",
         ]
-        o2_query = (
-            f'SELECT {",".join(alertfields_default)} FROM "{self.table}" WHERE {query}'
-        )
+        alertfields = rule.fields if rule.fields else alertfields_default
+        o2_query = f'SELECT {",".join(alertfields)} FROM "{self.table}" WHERE {query}'
         rule_as_dict = rule.to_dict()
 
         o2_alert_rule = {
