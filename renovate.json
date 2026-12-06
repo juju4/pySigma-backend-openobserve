@@ -27,7 +27,8 @@
     },
     {
       "matchManagers": [
-        "pip",
+        "pip_requirements",
+        "pip_setup",
         "pipenv",
         "poetry"
       ],
