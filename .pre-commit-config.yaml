@@ -34,14 +34,14 @@ repos:
       - id: black
       - id: black-jupyter
   - repo: https://github.com/PyCQA/pylint
-    rev: v4.1.3
+    rev: v4.1.5
     hooks:
       - id: pylint
         language: python
         additional_dependencies: ["pySigma", "pytest"]
         args: [--disable=R0801]
   - repo: https://github.com/jackdewinter/pymarkdown
-    rev: v0.9.41
+    rev: v0.9.42
     hooks:
       - id: pymarkdown
         args:
@@ -49,7 +49,7 @@ repos:
           - MD013
           - scan
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 44.164.5
+    rev: 44.264.1
     hooks:
       - id: renovate-config-validator
         args: [--strict]
