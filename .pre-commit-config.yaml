@@ -29,7 +29,7 @@ repos:
       - id: codespell
         args: [-I, .codespellignore]
   - repo: https://github.com/psf/black
-    rev: 26.10.1
+    rev: 26.12.0
     hooks:
       - id: black
       - id: black-jupyter
@@ -49,7 +49,7 @@ repos:
           - MD013
           - scan
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 45.16.2
+    rev: 45.23.2
     hooks:
       - id: renovate-config-validator
         args: [--strict]
