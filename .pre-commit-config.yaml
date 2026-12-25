@@ -29,19 +29,19 @@ repos:
       - id: codespell
         args: [-I, .codespellignore]
   - repo: https://github.com/psf/black
-    rev: 26.10.1
+    rev: 26.12.0
     hooks:
       - id: black
       - id: black-jupyter
   - repo: https://github.com/PyCQA/pylint
-    rev: v4.1.5
+    rev: v4.2.1
     hooks:
       - id: pylint
         language: python
         additional_dependencies: ["pySigma", "pytest"]
         args: [--disable=R0801]
   - repo: https://github.com/jackdewinter/pymarkdown
-    rev: v0.9.42
+    rev: v0.9.43
     hooks:
       - id: pymarkdown
         args:
@@ -49,7 +49,7 @@ repos:
           - MD013
           - scan
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 45.16.2
+    rev: 45.48.4
     hooks:
       - id: renovate-config-validator
         args: [--strict]
